@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Serna Motors</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <h1 class="logo">Serna Motors</h1>
+      <nav class="nav">
+        <a href="#novedades">Novedades</a>
+        <a href="#promociones">Promociones</a>
+        <a href="#mas-vendido">Lo más vendido</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container main-grid">
+    <!-- Novedades -->
+    <section id="novedades" class="card novedades">
+      <h2>Autos</h2>
+      <div class="autos-grid">
+        <article class="auto">
+          <img src="images/Ford Mustang.png" alt="Auto nuevo 1">
+          <h3>Ford Mustang</h3>
+          <p>Innovador y potente, perfecto para la pista.</p>
+        </article>
+        <article class="auto">
+          <img src="images/Tesla Model X.png" alt="Auto nuevo 2">
+          <h3>Tesla Model X</h3>
+          <p>Confort y tecnologia de última generación.</p>
+        </article>
+        <article class="auto">
+          <img src="images/Dodge Attitude.png" alt="Auto nuevo 3">
+          <h3>Dodge Attitude</h3>
+          <p>Diseño deportivo y comodidad familiar.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Promociones -->
+    <section id="promociones" class="card promociones">
+      <h2>Promociones</h2>
+      <div class="promo">
+        <img src="images/Promo SUV.png" alt="Promo 1">
+        <p>0% de interés en SUV seleccionados.</p>
+      </div>
+      <div class="promo">
+        <img src="images/Mazda 3.png" alt="Promo 2">
+        <p>Bono de $50,000 MXN en sedanes.</p>
+      </div>
+    </section>
+
+    <!-- Lo más vendido -->
+    <section id="mas-vendido" class="card mas-vendido">
+      <h2>Lo más vendido</h2>
+      <div class="auto">
+        <img src="images/Chevrolet Camaro.png" alt="Auto más vendido">
+        <h3>Chevrolet Camaro</h3>
+        <p>El preferido de nuestros clientes.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Serna Motors - Todos los derechos reservados</p>
+      <p id="contacto">Contáctanos por correo: sernamotors@gmail.com</p>
+      <p id="contacto">Contáctanos por telefono: (+52) 8131295749</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
