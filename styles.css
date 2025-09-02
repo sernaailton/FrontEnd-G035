@@ -22,36 +22,39 @@ a:hover { opacity: 0.8; }
 
 .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 
-/* Header */
+/* ===== HEADER ===== */
 .site-header {
   background: #000;
   border-bottom: 1px solid var(--border);
 }
 .nav-container {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 64px;
+  flex-direction: column;   /* Móvil: logo arriba, menú abajo */
+  align-items: flex-start;
+  padding: 12px 0;
+  margin-left: 10px;
 }
-.logo { font-size: 1.5rem; font-weight: 700; }
-.nav a { margin-left: 16px; font-size: 0.95rem; }
+.logo { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nav a { font-size: 0.95rem; }
 
-/* Layout */
+/* ===== MAIN LAYOUT (Mobile) ===== */
 .main-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-areas:
-    "novedades promociones"
-    "novedades mas-vendido";
-  gap: 20px;
+  display: block;  /* En móvil, todo apilado */
   margin: 24px 0;
 }
 
-.novedades { grid-area: novedades; }
-.promociones { grid-area: promociones; }
-.mas-vendido { grid-area: mas-vendido; }
+.novedades,
+.promociones,
+.mas-vendido {
+  margin-bottom: 20px;
+}
 
-/* Cards */
+/* ===== CARDS ===== */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -60,10 +63,10 @@ a:hover { opacity: 0.8; }
 }
 .card h2 { margin-top: 0; margin-bottom: 16px; }
 
-/* Auto items */
+/* ===== AUTOS ===== */
 .autos-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr; /* En móvil, 1 columna */
   gap: 16px;
 }
 .auto img, .promo img {
@@ -73,7 +76,7 @@ a:hover { opacity: 0.8; }
 }
 .auto h3 { margin: 0; }
 
-/* Footer */
+/* ===== FOOTER ===== */
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 20px;
@@ -82,14 +85,29 @@ a:hover { opacity: 0.8; }
   color: var(--muted);
 }
 
-/* Responsive */
-@media (max-width: 800px) {
-  .main-grid {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "novedades"
-      "promociones"
-      "mas-vendido";
+/* ====== DESKTOP ====== */
+@media (min-width: 800px) {
+  .nav-container {
+    flex-direction: row;   /* Logo izquierda, nav derecha */
+    justify-content: space-between;
+    align-items: center;
   }
-  .autos-grid { grid-template-columns: 1fr; }
+  .logo { margin-bottom: 0; }
+  .nav { flex-direction: row; gap: 16px; }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "novedades promociones"
+      "novedades mas-vendido";
+    gap: 20px;
+  }
+  .novedades { grid-area: novedades; }
+  .promociones { grid-area: promociones; }
+  .mas-vendido { grid-area: mas-vendido; }
+
+  .autos-grid {
+    grid-template-columns: 1fr 1fr; /* En desktop, 2 columnas */
+  }
 }
